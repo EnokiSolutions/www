@@ -21,6 +21,7 @@ An app with nothing released yet (e.g. Isaludo) uses a single centred `.upcoming
 - Use `<article class="legal">`: kicker (app name), `h1` "Privacy Policy", `h2` per section, `p` body. Left-aligned, max width 680px.
 - Topbar `nav` slot: a link back to the app page.
 - Keep the policy text as the owner supplied it; only fix obvious typos, and say what you changed.
+- A support page (`src/pages/<app>/support.astro` → `/<app>/support/`, the App Store's required support URL) uses the same `legal` layout: kicker, `h1` "Support", the contact email first, then a short `h2` section per common question. Link it from the app page's footer links, before "Privacy policy".
 
 ## Shared rules
 
