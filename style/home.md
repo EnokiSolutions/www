@@ -8,7 +8,8 @@ The home page is a short, centred overview of the company. It links out to app p
 2. **Hero** (`.hero`) — `h1` plus a short `.hero-lede`. No kicker.
 3. **Consulting** (`.services`) — kicker, `h2`, `.services-lede`, email link (`.nav-link .services-link`).
 4. **One teaser per app** (`.upcoming`) — kicker, linked `h2`, `.upcoming-lede`, and a "learn more" link (`.nav-link .product-link`).
-5. **Footer**.
+5. **One "Music devices" teaser** linking to `/music/` — individual Max for Live devices and plugins are *not* teased on the home page; they're listed on `src/pages/music/index.astro` (same hero + `.upcoming` teaser layout), and each device page's topbar nav links back to `/music/`.
+6. **Footer**.
 
 ## Rules
 

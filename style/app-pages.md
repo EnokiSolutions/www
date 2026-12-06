@@ -28,4 +28,4 @@ An app with nothing released yet (e.g. Isaludo) uses a single centred `.upcoming
 - The topbar nav slot (`<a slot="nav" class="nav-link">`) is for navigation only, never for calls to action.
 - Kickers, colours, and type follow the brand section in `CLAUDE.md`; don't add page-local `<style>` blocks. Add new classes to `Base.astro`.
 - Set a `title` ("<App> — Enoki Solutions") and a one-sentence `description` on `<Base>`.
-- When adding an app: create its folder, add a teaser to the home page (see `style/home.md`), and link its title to the new page.
+- When adding an app: create its folder, add a teaser to the home page (see `style/home.md`), and link its title to the new page. Music devices (Max for Live, VST/AU plugins) get their teaser on `/music/` instead of the home page, plus `<a slot="nav" class="nav-link" href="/music/">Music devices</a>` in their topbar.
