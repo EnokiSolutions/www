@@ -265,11 +265,15 @@ const { title, description } = Astro.props;
 				gap: 24px;
 				flex-wrap: wrap;
 				justify-content: center;
+				align-items: center;
 			}
 
+			/* Shared height, natural width: mixed aspect ratios line up without distortion. */
 			.screen {
-				width: 260px;
+				width: auto;
 				height: auto;
+				max-height: 180px;
+				max-width: 100%;
 				border-radius: 10px;
 				border: 1px solid var(--line);
 				box-shadow: 0 20px 40px -24px rgba(26, 26, 26, 0.25);
