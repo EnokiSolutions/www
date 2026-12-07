@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-const audioDownload = '/downloads/Section%20Automator%20v1.amxd';
-const midiDownload = '/downloads/Section%20Automator%20MIDI%20v1.amxd';
+const audioDownload = '/downloads/Section%20Automator%20v2.amxd';
+const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
 ---
 
 <Base
@@ -68,13 +68,13 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v1.amxd';
 		</ul>
 
 		<div class="cta">
-			<p class="cta-status">Free downloads, version 1. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
+			<p class="cta-status">Free downloads, version 2. Version 1 didn't keep its grid when a set was reopened; replace it with version 2. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={audioDownload} download
-					>Section Automator v1 (.amxd)</a
+					>Section Automator v2 (.amxd)</a
 				>
 				<a class="button button-primary" href={midiDownload} download
-					>Section Automator MIDI v1 (.amxd)</a
+					>Section Automator MIDI v2 (.amxd)</a
 				>
 			</div>
 		</div>
@@ -99,6 +99,17 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v1.amxd';
 				it finishes. Use ▲ and ▼ to scroll when there are more than six
 				sections. Hover a control to read what it does in Live's Info
 				View.
+			</p>
+
+			<h3>The table as text</h3>
+			<p>
+				The arrow on the device's right edge opens the table as CSV text:
+				<code>bar,section,var,pre,post</code>, one section per line. Copy
+				it out, or edit or paste rows and press Return (or close the
+				panel) to apply them, with playback stopped. Rows match sections
+				by bar and name, only the rows you list change, and rows that
+				can't be read show as a warning. Editing the grid updates the
+				text.
 			</p>
 
 			<h3>Keeping it up to date</h3>
