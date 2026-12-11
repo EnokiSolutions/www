@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const download = '/downloads/Bend%20Vib%20v1.amxd';
+---
+
+<Base
+	title="Bend Vib — Enoki Solutions"
+	description="Bend Vib is a free Max for Live MIDI effect for Ableton Live that plays a pitch bend and vibrato gesture whenever a keyswitch note is held."
+>
+	<a slot="nav" class="nav-link" href="/music/">Music devices</a>
+	<section class="product">
+		<div class="product-intro">
+			<p class="kicker">Max for Live device</p>
+			<h2>Bend Vib</h2>
+			<p class="product-lede">
+				A MIDI effect for Ableton Live that turns a keyswitch note into a
+				pitch bend with vibrato — guitar-style bends written as notes, not
+				drawn as pitch-bend envelopes.
+			</p>
+		</div>
+
+		<ul class="features">
+			<li>
+				<h3>Bends from a keyswitch</h3>
+				<p>
+					Pick a Key note. Holding it starts the gesture and releasing it
+					lets go; the key itself never reaches the instrument, and every
+					other note passes through. Write a note a step below its target
+					with the key held across it, and it bends up onto the target.
+				</p>
+			</li>
+			<li>
+				<h3>Shape the bend</h3>
+				<p>
+					The pitch starts at Start, moves to Held over the In time and
+					stays there while the key is held, then moves to End over the Out
+					time after release. Each move has its own curve (S, linear, ease
+					in, ease out or instant). A Start above zero gives a pre-bend.
+				</p>
+			</li>
+			<li>
+				<h3>Vibrato on top</h3>
+				<p>
+					Vibrato wobbles upward from the bent pitch, the way a guitarist's
+					does, with its own delay, fade-in, fade-out and rate. Times can be
+					in milliseconds or note values synced to the tempo, and the key's
+					velocity can scale the vibrato depth.
+				</p>
+			</li>
+			<li>
+				<h3>Stack them</h3>
+				<p>
+					Incoming pitch bend is added to the device's own, so several Bend
+					Vibs on different keys stack — for example a fast and a slow bend
+					on two neighbouring keys. Humanize adds small random changes to
+					timing, pitch and vibrato rate on each bend.
+				</p>
+			</li>
+			<li>
+				<h3>Match the bend range</h3>
+				<p>
+					Set Range to your instrument's pitch-bend range so the bend
+					amounts read in real semitones. A wide range on the instrument
+					(12 semitones) with Range set to match gives bends that land in
+					tune.
+				</p>
+			</li>
+			<li>
+				<h3>Saved with the set</h3>
+				<p>
+					Every setting is a Live parameter, so it's saved with the set and
+					can be automated or mapped.
+				</p>
+			</li>
+		</ul>
+
+		<div class="cta">
+			<p class="cta-status">Free download, version 1. Requires Ableton Live 12.4.5 or later with Max for Live (Max 9).</p>
+			<div class="cta-buttons">
+				<a class="button button-primary" href={download} download
+					>Download v1 (.amxd)</a
+				>
+			</div>
+		</div>
+	</section>
+</Base>
