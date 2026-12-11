@@ -57,6 +57,15 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 					the macro moves. Latency comp (in ms) makes every change that
 					much earlier, so it lands with the audio it belongs to.
 				</p>
+				<p>
+					<strong>Warning:</strong> this is an approximation. Live doesn't
+					compensate any Max for Live device that moves parameters
+					(Section Automator, LFO and Shaper included), and the delay
+					depends on every plugin in the path, so a fixed offset is only
+					close. Arrangement automation is compensated exactly. Before your
+					final mixdown, record the macro moves as arrangement automation
+					and remove the device (switching it off isn't enough).
+				</p>
 			</li>
 			<li>
 				<h3>Two versions</h3>
@@ -81,10 +90,10 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 			<p class="cta-status">Free downloads, version 3. Version 2 could stop saving its table, so a reopened set came back empty; replace it with version 3 (sets saved with version 2 open in it). Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={audioDownload} download
-					>Section Automator v2 (.amxd)</a
+					>Section Automator v3 (.amxd)</a
 				>
 				<a class="button button-primary" href={midiDownload} download
-					>Section Automator MIDI v2 (.amxd)</a
+					>Section Automator MIDI v3 (.amxd)</a
 				>
 			</div>
 		</div>
@@ -98,6 +107,7 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 				<li>With playback stopped, press <strong>Refresh</strong>. The grid lists the sections.</li>
 				<li>Set each section's <strong>Var</strong>, plus <strong>Pre</strong> and <strong>Post</strong> if you want a smooth change, then press play.</li>
 				<li>If the track's audio is delayed by plugins with lookahead (often drums), raise <strong>Latency comp</strong> until the changes land on time.</li>
+				<li>Before finalling, convert to arrangement automation for exact timing: arm Arrangement record, play the song through so the macro moves are recorded, then delete Section Automator from the track.</li>
 			</ol>
 
 			<h3>The grid</h3>
