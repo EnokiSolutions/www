@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-const audioDownload = '/downloads/Section%20Automator%20v2.amxd';
-const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
+const audioDownload = '/downloads/Section%20Automator%20v3.amxd';
+const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 ---
 
 <Base
@@ -45,7 +45,17 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
 				<p>
 					Pre and Post set, in beats, when each change begins before the
 					section and when it lands after the section starts. Zero for
-					both gives a hard cut on the downbeat.
+					both gives a hard cut on the downbeat; Pre 1, Post 0 lands the
+					change exactly on it. Negative values move a change past the
+					marker: Pre −0.5 starts it half a beat late.
+				</p>
+			</li>
+			<li>
+				<h3>Latency compensation</h3>
+				<p>
+					Live delays audio to line up plugins with lookahead, but not
+					the macro moves. Latency comp (in ms) makes every change that
+					much earlier, so it lands with the audio it belongs to.
 				</p>
 			</li>
 			<li>
@@ -68,7 +78,7 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
 		</ul>
 
 		<div class="cta">
-			<p class="cta-status">Free downloads, version 2. Version 1 didn't keep its grid when a set was reopened; replace it with version 2. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
+			<p class="cta-status">Free downloads, version 3. Version 2 could stop saving its table, so a reopened set came back empty; replace it with version 3 (sets saved with version 2 open in it). Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={audioDownload} download
 					>Section Automator v2 (.amxd)</a
@@ -87,6 +97,7 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
 				<li>Add locators in the arrangement where each section starts.</li>
 				<li>With playback stopped, press <strong>Refresh</strong>. The grid lists the sections.</li>
 				<li>Set each section's <strong>Var</strong>, plus <strong>Pre</strong> and <strong>Post</strong> if you want a smooth change, then press play.</li>
+				<li>If the track's audio is delayed by plugins with lookahead (often drums), raise <strong>Latency comp</strong> until the changes land on time.</li>
 			</ol>
 
 			<h3>The grid</h3>
@@ -96,7 +107,9 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
 				section keeps the previous section's values. <strong>Pre</strong>
 				is how many beats before the section the change begins;
 				<strong>Post</strong> is how many beats after the section starts
-				it finishes. Use ▲ and ▼ to scroll when there are more than six
+				it finishes. Either can be negative, as long as the change doesn't
+				end before it starts; set one past the other and the other follows.
+				Use ▲ and ▼ to scroll when there are more than six
 				sections. Hover a control to read what it does in Live's Info
 				View.
 			</p>
@@ -115,7 +128,8 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v2.amxd';
 			<h3>Keeping it up to date</h3>
 			<p>
 				Press Refresh again after you add or edit a Variation or move a
-				locator; each section keeps its settings by bar. If a section's
+				locator; each section keeps its settings by bar. The device also
+				refreshes once by itself when a set opens. If a section's
 				Variation is deleted, it is marked with "!" and reset to 0. The
 				grid is locked during playback, and only macros that differ
 				between Variations are moved.
