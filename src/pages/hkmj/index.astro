@@ -2,15 +2,17 @@
 import Base from '../../layouts/Base.astro';
 
 const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.hkmj';
+// No country in the link, so Apple sends each visitor to their own store.
+const app_store = 'https://apps.apple.com/app/id6841204163';
 ---
 
 <Base
 	title="Enoki's Hong Kong Mahjong — Enoki Solutions"
-	description="Enoki's Hong Kong Mahjong is a free Hong Kong mahjong app for Android, coming soon to iOS, with no ads, offline play, and local multiplayer."
+	description="Enoki's Hong Kong Mahjong is a free Hong Kong mahjong app for Android, iPhone, and iPad, with no ads, offline play, and local multiplayer."
 >
 	<section class="product">
 		<div class="product-intro">
-			<p class="kicker">Android app, coming soon to iOS</p>
+			<p class="kicker">Android, iPhone, and iPad app</p>
 			<h2>Enoki's Hong Kong Mahjong</h2>
 			<p class="product-lede">
 				A fully functional Hong Kong mahjong game, free, with no ads.
@@ -36,9 +38,10 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.hkmj'
 			<li>
 				<h3>Local multiplayer with friends</h3>
 				<p>
-					Sit up to four players down at the same table using Google's
-					Nearby Connections API — no server, no Wi-Fi network, no
-					account, just devices in the same room.
+					Sit up to four players down at the same table — no server,
+					no Wi-Fi network, no account, just devices in the same room.
+					Android phones play with Android phones, and iPhones and
+					iPads with each other.
 				</p>
 			</li>
 			<li>
@@ -87,17 +90,19 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.hkmj'
 		</div>
 
 		<div class="cta">
-			<p class="cta-status">Free on Google Play.</p>
+			<p class="cta-status">Free on the App Store and Google Play.</p>
 			<div class="cta-buttons">
+				<a class="button button-primary" href={app_store}>Download on the App Store</a>
 				<a class="button button-primary" href={play_store}>Get it on Google Play</a>
 			</div>
 		</div>
 
 		<div class="howto">
-			<h3>Coming soon to iPhone and iPad</h3>
+			<h3>On iPhone and iPad</h3>
 			<p>
 				The same game, Coach and scoring, in landscape or portrait, with
-				nearby play between iPhones and iPads.
+				nearby play between iPhones and iPads. Needs iOS or iPadOS 17 or
+				later.
 			</p>
 		</div>
 
