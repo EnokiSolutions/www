@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+
+const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.fireflies';
 ---
 
 <Base
@@ -88,7 +90,10 @@ import Base from '../../layouts/Base.astro';
 		</div>
 
 		<div class="cta">
-			<p class="cta-status">Coming soon to Google Play and the App Store.</p>
+			<p class="cta-status">Free on Google Play. Coming soon to the App Store.</p>
+			<div class="cta-buttons">
+				<a class="button button-primary" href={play_store}>Get it on Google Play</a>
+			</div>
 		</div>
 
 		<a class="nav-link product-link" href="/fireflies/support/">Support</a>
