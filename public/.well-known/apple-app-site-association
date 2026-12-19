@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["328WSKDW6N.ca.enoki.fireflies"],
+        "components": [
+          { "/": "/fireflies/play/*", "comment": "Enoki's Fireflies shared board links" }
+        ]
+      }
+    ]
+  }
+}

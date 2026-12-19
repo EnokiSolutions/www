@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ca.enoki.fireflies",
+      "sha256_cert_fingerprints": [
+        "4F:05:73:AB:39:92:4F:CE:FA:DC:2F:F3:1C:79:E9:B5:B6:03:1F:CD:74:5D:43:0C:5A:3E:4E:1B:26:FA:0D:51"
+      ]
+    }
+  }
+]
