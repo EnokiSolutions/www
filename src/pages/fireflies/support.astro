@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+	title="Support — Enoki's Fireflies"
+	description="Help and contact details for the Enoki's Fireflies app."
+>
+	<a slot="nav" class="nav-link" href="/fireflies/">Enoki's Fireflies</a>
+
+	<article class="legal">
+		<p class="kicker">Enoki's Fireflies</p>
+		<h1>Support</h1>
+		<p>
+			Questions, bug reports and suggestions are all welcome by email at{' '}
+			<a href="mailto:tanglebones@gmail.com">tanglebones@gmail.com</a>.
+		</p>
+
+		<h2>Reporting a problem with a puzzle or hint</h2>
+		<p>
+			If a board, solver deduction, or hint looks wrong, open Game Logs
+			from the start screen or top bar, pick the run, and copy its log
+			into your email. The log includes the difficulty, seed, moves, and
+			board state so the exact puzzle can be replayed and checked.
+		</p>
+
+		<h2>Controls and rules</h2>
+		<p>
+			Single-tap a square to add or clear an × mark (or tap an existing
+			firefly to clear it), double-tap a square to place a firefly, and
+			drag across empty squares to paint × marks. Turn on Auto-× or
+			Draft Mode from the toolbar while solving, and check the built-in
+			How to Play &amp; Walkthrough at any time for the full rules and a
+			played example.
+		</p>
+
+		<h2>Daily puzzles</h2>
+		<p>
+			Each day offers four puzzles (Easy, Medium, Hard, and Very Hard)
+			generated deterministically on your device from the calendar date,
+			so everyone gets the same daily boards completely offline.
+		</p>
+
+		<h2>Privacy</h2>
+		<p>
+			The app collects no data of any kind. See the{' '}
+			<a href="/fireflies/privacy/">privacy policy</a>.
+		</p>
+	</article>
+</Base>
