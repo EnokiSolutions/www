@@ -41,7 +41,9 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 </Base>
 
 <script>
-	const params = new URLSearchParams(location.search);
+	// New links carry the challenge after '#' so it never reaches the web server; older ones used '?'.
+	const fields = location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1);
+	const params = new URLSearchParams(fields);
 	const levels = ['', 'Easy', 'Medium', 'Hard', 'Very Hard'];
 
 	// Same byte layout as ShareLink.kt in the app. Only the app can check the signature, so this
@@ -79,12 +81,14 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 	}
 
 	// On Android, an intent: link opens the app if it's installed and falls back to Google Play if not.
+	// An intent: link uses '#' for itself, so the challenge rides along as '?'; the app reads both,
+	// and an intent: link is handed to the app, never fetched.
 	if (/Android/i.test(navigator.userAgent) && (params.get('c') || params.get('s'))) {
 		const button = document.getElementById('open-in-app') as HTMLAnchorElement | null;
 		if (button) {
 			const store = button.href;
 			button.href =
-				`intent://enoki.ca/fireflies/play/${location.search}` +
+				`intent://enoki.ca/fireflies/play/?${fields}` +
 				`#Intent;scheme=https;package=ca.enoki.fireflies;` +
 				`S.browser_fallback_url=${encodeURIComponent(store)};end`;
 			button.textContent = 'Open in Fireflies';
