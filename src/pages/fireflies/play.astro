@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-// Shared-board links (https://enoki.ca/fireflies/play/?v=2&d=hard&s=…&sc=…&t=…&l=…) open the app
+// Shared-board links (https://enoki.ca/fireflies/play/?v=3&c=…) open the app
 // directly once it's installed. This page is what people without the app (or a browser that
 // didn't hand the link over) see instead.
 const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.fireflies';
@@ -43,16 +43,24 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 
 <script>
 	const params = new URLSearchParams(location.search);
-	const levels: Record<string, string> = {
-		easy: 'Easy',
-		medium: 'Medium',
-		hard: 'Hard',
-		veryhard: 'Very Hard',
-	};
-	const level = levels[(params.get('d') ?? '').toLowerCase()];
-	const score = Number(params.get('sc'));
-	const seconds = Number(params.get('t'));
-	const lanterns = Number(params.get('l'));
+	const levels = ['', 'Easy', 'Medium', 'Hard', 'Very Hard'];
+
+	// Same byte layout as ShareLink.kt in the app. Only the app can check the signature, so this
+	// is just for display; the app refuses links that were edited.
+	function readCode(code: string): DataView | null {
+		try {
+			const raw = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+			if (raw.length !== 27) return null;
+			return new DataView(Uint8Array.from(raw, (ch) => ch.charCodeAt(0)).buffer);
+		} catch {
+			return null;
+		}
+	}
+	const code = readCode(params.get('c') ?? '');
+	const level = code ? levels[code.getUint8(1)] : undefined;
+	const lanterns = code ? code.getUint8(2) : 0;
+	const score = code ? code.getInt32(11) : 0;
+	const seconds = code ? code.getInt32(15) : 0;
 
 	if (level) {
 		const parts: string[] = [];
@@ -72,7 +80,7 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 	}
 
 	// On Android, an intent: link opens the app if it's installed and falls back to Google Play if not.
-	if (/Android/i.test(navigator.userAgent) && params.get('s')) {
+	if (/Android/i.test(navigator.userAgent) && (params.get('c') || params.get('s'))) {
 		const button = document.getElementById('open-in-app') as HTMLAnchorElement | null;
 		if (button) {
 			const store = button.href;
