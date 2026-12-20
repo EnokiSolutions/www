@@ -58,7 +58,7 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 	}
 	const code = readCode(params.get('c') ?? '');
 	const level = code ? levels[code.getUint8(1)] : undefined;
-	const lanterns = code ? code.getUint8(2) : 0;
+	const stars = code ? code.getUint8(2) : 0;
 	const score = code ? code.getInt32(11) : 0;
 	const seconds = code ? code.getInt32(15) : 0;
 
@@ -70,7 +70,7 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 			const s = String(seconds % 60).padStart(2, '0');
 			parts.push(`${m}:${s}`);
 		}
-		if (lanterns >= 1 && lanterns <= 3) parts.push(lanterns === 1 ? '1 lantern' : `${lanterns} lanterns`);
+		if (stars >= 1 && stars <= 3) parts.push('★'.repeat(stars) + '☆'.repeat(3 - stars));
 		const detail = document.getElementById('challenge-detail');
 		if (detail) {
 			detail.textContent = parts.length
