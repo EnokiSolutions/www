@@ -58,8 +58,13 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 		}
 	}
 	const code = readCode(params.get('c') ?? '');
-	const level = code ? levels[code.getUint8(1)] : undefined;
-	const stars = code ? code.getUint8(2) : 0;
+	// A custom board packs its size into byte 1 (from 0x80 up) and its depth above the stars in byte 2.
+	const board = code ? code.getUint8(1) : 0;
+	const custom = board >= 0x80;
+	const size = custom ? `${5 + ((board >> 3) & 7)}×${5 + (board & 7)}` : '';
+	const depth = custom && code ? code.getUint8(2) >> 4 : 0;
+	const level = custom ? `custom ${size}, depth ${depth}` : levels[board];
+	const stars = code ? code.getUint8(2) & 0x0f : 0;
 	const score = code ? code.getInt32(11) : 0;
 	const seconds = code ? code.getInt32(15) : 0;
 
