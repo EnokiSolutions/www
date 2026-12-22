@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 
 const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.fireflies';
+// Public TestFlight beta; swap for the App Store link once the iOS app is released.
+const testflight = 'https://testflight.apple.com/join/Jb7rgYsh';
 ---
 
 <Base
@@ -90,10 +92,19 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 		</div>
 
 		<div class="cta">
-			<p class="cta-status">Free on Google Play. Coming soon to the App Store.</p>
+			<p class="cta-status">Free on Google Play. Coming soon to the App Store — try the iPhone and iPad beta now.</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={play_store}>Get it on Google Play</a>
+				<a class="button button-secondary" href={testflight}>Join the iOS beta on TestFlight</a>
 			</div>
+		</div>
+
+		<div class="howto">
+			<h3>Joining the iPhone and iPad beta</h3>
+			<p>
+				Install Apple's free TestFlight app, then open the beta link on
+				your iPhone or iPad and tap Accept.
+			</p>
 		</div>
 
 		<a class="nav-link product-link" href="/fireflies/support/">Support</a>
