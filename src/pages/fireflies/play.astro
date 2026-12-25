@@ -68,7 +68,22 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 	const score = code ? code.getInt32(11) : 0;
 	const seconds = code ? code.getInt32(15) : 0;
 
-	if (level) {
+	// A run of The Long Night: 100 + its version, levels finished, lives left, then seed and score as usual.
+	const isNight = code !== null && code.getUint8(0) > 100;
+
+	if (isNight) {
+		const finished = code.getUint8(1);
+		const lives = code.getUint8(2);
+		const points = score > 0 ? ` with ${score.toLocaleString('en')} points` : '';
+		const got =
+			finished >= 20 ? `reached dawn${points}` :
+			lives === 0 ? `ran out of lives on level ${finished + 1} of 20${points}` :
+			`are on level ${finished + 1} of 20${points}`;
+		const detail = document.getElementById('challenge-detail');
+		if (detail) {
+			detail.textContent = `Someone shared their run of The Long Night, a 20-level challenge with 3 lives. They ${got}. Open it in the app to play the exact same 20 meadows and try to beat it.`;
+		}
+	} else if (level) {
 		const parts: string[] = [];
 		if (score > 0) parts.push(`${score.toLocaleString('en')} points`);
 		if (seconds > 0) {
