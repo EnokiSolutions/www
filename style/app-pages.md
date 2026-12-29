@@ -14,7 +14,7 @@ Left-aligned, full detail, inside one `<section class="product">`:
 5. Optional `.howto` block — `h3` plus short `p`/`ol` instructions (e.g. HKMJ's "Updating the app").
 6. Footer links such as "Privacy policy" (`.nav-link .product-link`).
 
-An app with nothing released yet (e.g. Isaludo) uses a single centred `.upcoming` section instead.
+An app with nothing released yet uses a single centred `.upcoming` section instead.
 
 ## Legal pages (`/<app>/privacy/`)
 
@@ -29,4 +29,4 @@ An app with nothing released yet (e.g. Isaludo) uses a single centred `.upcoming
 - The topbar nav slot (`<a slot="nav" class="nav-link">`) is for navigation only, never for calls to action.
 - Kickers, colours, and type follow the brand section in `CLAUDE.md`; don't add page-local `<style>` blocks. Add new classes to `Base.astro`.
 - Set a `title` ("<App> — Enoki Solutions") and a one-sentence `description` on `<Base>`.
-- When adding an app: create its folder, add a teaser to the home page (see `style/home.md`), and link its title to the new page. Music devices (Max for Live, VST/AU plugins) get their teaser on `/music/` instead of the home page, plus `<a slot="nav" class="nav-link" href="/music/">Music devices</a>` in their topbar.
+- When adding an app: create its folder, add a teaser, and link its title to the new page. Games get their teaser on `/games/`, plus `<a slot="nav" class="nav-link" href="/games/">Games</a>` in their topbar. Music devices (Max for Live, VST/AU plugins) get their teaser on `/music/` instead of the home page, plus `<a slot="nav" class="nav-link" href="/music/">Music devices</a>` in their topbar.

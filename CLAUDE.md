@@ -12,7 +12,7 @@ Marketing/company site for Enoki Solutions Inc., built with [Astro](https://astr
 
 - `src/layouts/Base.astro` — shared layout (head, topbar, footer, fonts, all CSS). Every page uses it.
 - `src/pages/index.astro` — home page. Follow `style/home.md`.
-- `src/pages/<app>/index.astro` and `src/pages/<app>/privacy.astro` — per-app pages (`hkmj`, `isaludo`). Follow `style/app-pages.md`.
+- `src/pages/<app>/index.astro` and `src/pages/<app>/privacy.astro` — per-app pages (`hkmj`, `fireflies`). Follow `style/app-pages.md`.
 
 Read the relevant style guide before changing or adding a page, and update it when a style decision changes.
 
