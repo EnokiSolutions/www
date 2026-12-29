@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const mac = '/downloads/Breakers%200.1.12%20macOS.zip';
+const windows = '/downloads/Breakers%200.1.12%20Windows.zip';
+const linux = '/downloads/Breakers%200.1.12%20Linux.zip';
+---
+
+<Base
+	title="Breakers — Enoki Solutions"
+	description="Breakers is a free VST3 instrument that plays ocean waves, from a calm shore to a full storm, with two knobs."
+>
+	<a slot="nav" class="nav-link" href="/music/">Music devices</a>
+	<section class="product">
+		<div class="product-intro">
+			<p class="kicker">VST3 instrument</p>
+			<h2>Breakers</h2>
+			<p class="product-lede">
+				The sea as an instrument. Hold a note and waves roll in, break and
+				wash back.
+			</p>
+		</div>
+
+		<ul class="features">
+			<li>
+				<h3>Storm</h3>
+				<p>
+					From a quiet wave every 20 seconds or so to heavy surf every few
+					seconds. Automate it to bring a storm in over a scene.
+				</p>
+			</li>
+			<li>
+				<h3>Drift</h3>
+				<p>
+					At 0 every wave is the same. Turn it up and each one differs in size,
+					timing and shape.
+				</p>
+			</li>
+			<li>
+				<h3>The key is the size of the water</h3>
+				<p>
+					Low notes are huge, slow and far away; high notes are small, quick
+					and close. Velocity scales the storm.
+				</p>
+			</li>
+			<li>
+				<h3>The same every time</h3>
+				<p>
+					Waves are fixed to where the note starts in the song, so a section
+					sounds the same on every playback and export.
+				</p>
+			</li>
+		</ul>
+
+		<div class="cta">
+			<p class="cta-status">Free download, version 0.1.12. For macOS 11 or later, Apple silicon and Intel; signed and notarized. Made and tested in the Ableton Live 13 beta.</p>
+			<div class="cta-buttons">
+				<a class="button button-primary" href={mac} download
+					>Download for macOS</a
+				>
+			</div>
+		</div>
+
+		<div class="experimental">
+			<p class="kicker">Experimental</p>
+			<p>
+				Windows and Linux builds of the same version, for 64-bit x86. The
+				Windows sound engine has been checked, but not its panel, and not
+				in a music program; the Linux build has never been run. Neither
+				is signed, so Windows may warn you. If you try one, tell us how
+				it goes: <a href="mailto:enquire@enoki.ca">enquire@enoki.ca</a>.
+			</p>
+			<div class="cta-buttons">
+				<a class="button button-secondary" href={windows} download
+					>Windows (experimental)</a
+				>
+				<a class="button button-secondary" href={linux} download
+					>Linux (experimental)</a
+				>
+			</div>
+		</div>
+
+		<div class="howto">
+			<h3>Installing</h3>
+			<ol>
+				<li>Unzip the download and copy <strong>Breakers.vst3</strong> to your VST3 folder. macOS: <code>~/Library/Audio/Plug-Ins/VST3</code>. Windows: <code>C:\Program Files\Common Files\VST3</code>. Linux: <code>~/.vst3</code>.</li>
+				<li>Rescan plug-ins in your music program. In Live: Settings, Plug-Ins, Rescan.</li>
+			</ol>
+
+		</div>
+	</section>
+</Base>

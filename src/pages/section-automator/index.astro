@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-const audioDownload = '/downloads/Section%20Automator%20v3.amxd';
-const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
+const audioDownload = '/downloads/Section%20Automator%20v4.amxd';
+const midiDownload = '/downloads/Section%20Automator%20MIDI%20v4.amxd';
 ---
 
 <Base
@@ -51,20 +51,14 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 				</p>
 			</li>
 			<li>
-				<h3>Latency compensation</h3>
+				<h3>Changes land on the beat</h3>
 				<p>
-					Live delays audio to line up plugins with lookahead, but not
-					the macro moves. Latency comp (in ms) makes every change that
-					much earlier, so it lands with the audio it belongs to.
-				</p>
-				<p>
-					<strong>Warning:</strong> this is an approximation. Live doesn't
-					compensate any Max for Live device that moves parameters
-					(Section Automator, LFO and Shaper included), and the delay
-					depends on every plugin in the path, so a fixed offset is only
-					close. Arrangement automation is compensated exactly. Before your
-					final mixdown, record the macro moves as arrangement automation
-					and remove the device (switching it off isn't enough).
+					Moves follow the song position itself, and a hard cut lands
+					within about 3 ms of its marker. Live 13 lines the moves up
+					with the audio when plugins on the track add latency, so
+					there is nothing to set. Keep the Rack's macros mapped to
+					devices on the same track; macros mapped to other tracks may
+					not line up.
 				</p>
 			</li>
 			<li>
@@ -87,13 +81,13 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 		</ul>
 
 		<div class="cta">
-			<p class="cta-status">Free downloads, version 3. Version 2 could stop saving its table, so a reopened set came back empty; replace it with version 3 (sets saved with version 2 open in it). Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
+			<p class="cta-status">Free downloads, version 4. Changes now land on the beat (version 3 was up to 30 ms late), so Latency comp is gone. Sets saved with earlier versions keep their tables; if you had set Latency comp, it is now ignored. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={audioDownload} download
-					>Section Automator v3 (.amxd)</a
+					>Section Automator v4 (.amxd)</a
 				>
 				<a class="button button-primary" href={midiDownload} download
-					>Section Automator MIDI v3 (.amxd)</a
+					>Section Automator MIDI v4 (.amxd)</a
 				>
 			</div>
 		</div>
@@ -106,8 +100,6 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v3.amxd';
 				<li>Add locators in the arrangement where each section starts.</li>
 				<li>With playback stopped, press <strong>Refresh</strong>. The grid lists the sections.</li>
 				<li>Set each section's <strong>Var</strong>, plus <strong>Pre</strong> and <strong>Post</strong> if you want a smooth change, then press play.</li>
-				<li>If the track's audio is delayed by plugins with lookahead (often drums), raise <strong>Latency comp</strong> until the changes land on time.</li>
-				<li>Before finalling, convert to arrangement automation for exact timing: arm Arrangement record, play the song through so the macro moves are recorded, then delete Section Automator from the track.</li>
 			</ol>
 
 			<h3>The grid</h3>

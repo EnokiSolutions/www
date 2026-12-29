@@ -5,4 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://enoki.ca',
 	outDir: './docs',
+	// Astro's default drops the space at a line break before a tag ("and<strong>").
+	compressHTML: false,
 });

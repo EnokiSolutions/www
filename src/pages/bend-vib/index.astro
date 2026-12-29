@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-const download = '/downloads/Bend%20Vib%20v1.amxd';
+const download = '/downloads/Bend%20Vib%20v2.amxd';
 ---
 
 <Base
@@ -36,7 +36,7 @@ const download = '/downloads/Bend%20Vib%20v1.amxd';
 					The pitch starts at Start, moves to Held over the In time and
 					stays there while the key is held, then moves to End over the Out
 					time after release. Each move has its own curve (S, linear, ease
-					in, ease out or instant). A Start above zero gives a pre-bend.
+					in, ease out, instant or inverse S). A Start above zero gives a pre-bend.
 				</p>
 			</li>
 			<li>
@@ -76,10 +76,10 @@ const download = '/downloads/Bend%20Vib%20v1.amxd';
 		</ul>
 
 		<div class="cta">
-			<p class="cta-status">Free download, version 1. Requires Ableton Live 12.4.5 or later with Max for Live (Max 9).</p>
+			<p class="cta-status">Free download, version 2. Bends now follow the song's tempo and land in the same place in exports. Sets saved with version 1 keep their settings. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9).</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={download} download
-					>Download v1 (.amxd)</a
+					>Download v2 (.amxd)</a
 				>
 			</div>
 		</div>

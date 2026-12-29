@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const download = '/downloads/Key%20Pan%20v1.amxd';
+---
+
+<Base
+	title="Key Pan — Enoki Solutions"
+	description="Key Pan is a free Max for Live MIDI effect for Ableton Live that sweeps the track's pan from side to side when a keyswitch note plays."
+>
+	<a slot="nav" class="nav-link" href="/music/">Music devices</a>
+	<section class="product">
+		<div class="product-intro">
+			<p class="kicker">Max for Live device</p>
+			<h2>Key Pan</h2>
+			<p class="product-lede">
+				A MIDI effect for Ableton Live that sweeps the track's pan when a
+				keyswitch note plays: one key for left to right, one for right to left.
+			</p>
+		</div>
+
+		<ul class="features">
+			<li>
+				<h3>Pan moves as notes</h3>
+				<p>
+					Write the moves in the clip next to the part. The two keyswitch notes
+					never reach the instrument; every other note passes through.
+				</p>
+			</li>
+			<li>
+				<h3>Time and shape</h3>
+				<p>
+					Set the length as a note value that follows the tempo, or in seconds.
+					Curves run from linear to S shapes that rush through the centre or
+					linger there.
+				</p>
+			</li>
+			<li>
+				<h3>Your pan still works</h3>
+				<p>
+					The move is added to the track's own pan, so the pan knob and its
+					automation stay usable. In a Rack, it moves the pan of its own chain.
+				</p>
+			</li>
+			<li>
+				<h3>Stay or return</h3>
+				<p>
+					After a move, hold the far side until the next key, or go back to the
+					track's own pan.
+				</p>
+			</li>
+		</ul>
+
+		<div class="cta">
+			<p class="cta-status">Free download, version 1. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9).</p>
+			<div class="cta-buttons">
+				<a class="button button-primary" href={download} download
+					>Download v1 (.amxd)</a
+				>
+			</div>
+		</div>
+	</section>
+</Base>

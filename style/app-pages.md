@@ -10,6 +10,7 @@ Left-aligned, full detail, inside one `<section class="product">`:
 2. `.features` — list of `h3` and `p` pairs, each with the orange left border.
 3. `.screens` — screenshots with `width`/`height` set to the file's real pixel size (aspect ratios may differ, e.g. phone vs tablet; CSS gives them a shared height), `loading="lazy"`, descriptive `alt` text.
 4. `.cta` — status line and buttons (`.button-primary` for the main action, `.button-secondary` for the alternative; peer downloads, like two variants of a device, are all `.button-primary`). Beta and sign-up links go **here only, never in the topbar**.
+   VST plugins: the main `.cta` has the signed macOS build only; Windows and Linux go in an `.experimental` box below it, buttons `.button-secondary`, saying plainly what hasn't been tested.
 5. Optional `.howto` block — `h3` plus short `p`/`ol` instructions (e.g. HKMJ's "Updating the app").
 6. Footer links such as "Privacy policy" (`.nav-link .product-link`).
 

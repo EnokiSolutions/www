@@ -340,7 +340,8 @@ const { title, description } = Astro.props;
 				text-align: center;
 			}
 
-			.upcoming h2 {
+			.upcoming h2,
+			.upcoming h3 {
 				margin-top: 10px;
 				font-size: clamp(1.6rem, 3.5vw, 2rem);
 			}
@@ -390,6 +391,10 @@ const { title, description } = Astro.props;
 				font-size: 1.2rem;
 			}
 
+			.howto * + h3 {
+				margin-top: 32px;
+			}
+
 			.howto p,
 			.howto li {
 				line-height: 1.65;
@@ -416,6 +421,40 @@ const { title, description } = Astro.props;
 
 			.product-link + .product-link {
 				margin-left: 28px;
+			}
+
+			/* A named part of a list page: its heading, then teasers. */
+			.area {
+				border-top: 1px solid var(--line);
+				padding: 56px 0 40px;
+				text-align: center;
+			}
+
+			.area h2 {
+				font-size: clamp(1.9rem, 4vw, 2.4rem);
+			}
+
+			.area p {
+				margin: 16px auto 0;
+				max-width: 54ch;
+				font-size: 1.02rem;
+				line-height: 1.6;
+				color: var(--gray);
+			}
+
+			/* Under the main downloads: builds we can't fully test. */
+			.experimental {
+				margin-top: 28px;
+				padding: 28px 36px;
+				border: 1px dashed #cfcac0;
+				border-radius: 12px;
+			}
+
+			.experimental p:not(.kicker) {
+				margin: 10px 0 20px;
+				max-width: 62ch;
+				line-height: 1.6;
+				color: var(--gray);
 			}
 
 			.legal {
