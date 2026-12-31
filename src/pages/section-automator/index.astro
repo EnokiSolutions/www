@@ -54,11 +54,14 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v4.amxd';
 				<h3>Changes land on the beat</h3>
 				<p>
 					Moves follow the song position itself, and a hard cut lands
-					within about 3 ms of its marker. If plugins on the
-					track add latency, Live 13 compensates automatically, so the
-					changes stay in time with the audio. This only covers devices
-					on the Rack's own track: a macro mapped to a device on
-					another track may be slightly out of time.
+					within about 3 ms of its marker. Plugins that add
+					latency have long thrown song-synced devices off in Live
+					(Cableguys explains <a
+						href="https://www.cableguys.com/blog/pdc-autofix#the-problem-in-detail">the problem in detail</a>).
+					Live 13 compensates for that automatically on the Rack's own
+					track, so the changes stay in time with the audio. A macro
+					mapped to a device on another track can still be out of time,
+					depending on the difference in latency between the two tracks.
 				</p>
 			</li>
 			<li>
@@ -70,18 +73,10 @@ const midiDownload = '/downloads/Section%20Automator%20MIDI%20v4.amxd';
 					or MIDI passes through untouched.
 				</p>
 			</li>
-			<li>
-				<h3>Nothing recorded</h3>
-				<p>
-					The device moves the macros live and writes no automation.
-					Jump or loop anywhere in the song and the macros are right
-					straight away. Its settings are saved with the set.
-				</p>
-			</li>
 		</ul>
 
 		<div class="cta">
-			<p class="cta-status">Free downloads, version 4. Changes now land on the beat (version 3 was up to 30 ms late), so Latency comp is gone. Sets saved with earlier versions keep their tables; if you had set Latency comp, it is now ignored. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
+			<p class="cta-status">Free downloads, version 4. Made and tested in the Ableton Live 13 beta with Max for Live (Max 9); racks with up to 32 macros.</p>
 			<div class="cta-buttons">
 				<a class="button button-primary" href={audioDownload} download
 					>Section Automator v4 (.amxd)</a
