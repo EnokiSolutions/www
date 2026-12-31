@@ -14,7 +14,7 @@ Left-aligned, full detail, inside one `<section class="product">`:
 5. Optional `.howto` block — `h3` plus short `p`/`ol` instructions (e.g. HKMJ's "Updating the app").
 6. Footer links such as "Privacy policy" (`.nav-link .product-link`). Every music device page ends with a link to its shared terms, `/music/terms/`.
 
-An app with nothing released yet uses a single centred `.upcoming` section instead.
+An app with nothing released yet uses a single `.upcoming` section instead.
 
 ## Legal pages (`/<app>/privacy/`)
 

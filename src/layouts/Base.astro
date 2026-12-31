@@ -127,7 +127,7 @@ const { title, description } = Astro.props;
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				padding: 32px 0 0;
+				padding: 28px 0;
 			}
 
 			.lockup {
@@ -164,10 +164,7 @@ const { title, description } = Astro.props;
 			}
 
 			.hero {
-				text-align: center;
-				padding: 104px 0 96px;
-				max-width: 640px;
-				margin: 0 auto;
+				padding: 72px 0 80px;
 			}
 
 			.hero h1 {
@@ -175,8 +172,8 @@ const { title, description } = Astro.props;
 			}
 
 			.hero-lede {
-				margin: 28px auto 0;
-				max-width: 46ch;
+				margin: 24px 0 0;
+				max-width: 54ch;
 				font-size: 1.08rem;
 				line-height: 1.65;
 				color: var(--gray);
@@ -185,7 +182,6 @@ const { title, description } = Astro.props;
 			.services {
 				border-top: 1px solid var(--line);
 				padding: 56px 0;
-				text-align: center;
 			}
 
 			.services h2 {
@@ -194,8 +190,8 @@ const { title, description } = Astro.props;
 			}
 
 			.services-lede {
-				margin: 16px auto 0;
-				max-width: 50ch;
+				margin: 16px 0 0;
+				max-width: 54ch;
 				font-size: 1.02rem;
 				line-height: 1.6;
 				color: var(--gray);
@@ -264,7 +260,6 @@ const { title, description } = Astro.props;
 				display: flex;
 				gap: 24px;
 				flex-wrap: wrap;
-				justify-content: center;
 				align-items: center;
 			}
 
@@ -337,7 +332,6 @@ const { title, description } = Astro.props;
 			.upcoming {
 				border-top: 1px solid var(--line);
 				padding: 56px 0;
-				text-align: center;
 			}
 
 			.upcoming h2,
@@ -347,7 +341,7 @@ const { title, description } = Astro.props;
 			}
 
 			.upcoming-lede {
-				margin: 16px auto 0;
+				margin: 16px 0 0;
 				max-width: 54ch;
 				font-size: 1.02rem;
 				line-height: 1.6;
@@ -363,7 +357,7 @@ const { title, description } = Astro.props;
 
 			@media (max-width: 760px) {
 				.hero {
-					padding: 64px 0 56px;
+					padding: 40px 0 56px;
 				}
 
 				.cta {
@@ -423,11 +417,10 @@ const { title, description } = Astro.props;
 				margin-left: 28px;
 			}
 
-			/* A named part of a list page: its heading, then teasers. */
+			/* A named part of a list page: its heading, then its teasers in a grid. */
 			.area {
 				border-top: 1px solid var(--line);
-				padding: 56px 0 40px;
-				text-align: center;
+				padding: 56px 0 64px;
 			}
 
 			.area h2 {
@@ -435,11 +428,38 @@ const { title, description } = Astro.props;
 			}
 
 			.area p {
-				margin: 16px auto 0;
+				margin: 16px 0 0;
 				max-width: 54ch;
 				font-size: 1.02rem;
 				line-height: 1.6;
 				color: var(--gray);
+			}
+
+			.teasers {
+				margin-top: 44px;
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 44px 56px;
+			}
+
+			.teaser h3 {
+				font-size: 1.25rem;
+			}
+
+			.area .teaser p {
+				margin-top: 10px;
+				font-size: 1rem;
+			}
+
+			.teaser .product-link {
+				margin-top: 14px;
+			}
+
+			@media (max-width: 760px) {
+				.teasers {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 36px;
+				}
 			}
 
 			/* Under the main downloads: builds we can't fully test. */
