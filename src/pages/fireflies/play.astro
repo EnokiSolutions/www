@@ -5,6 +5,8 @@ import Base from '../../layouts/Base.astro';
 // directly once it's installed. This page is what people without the app (or a browser that
 // didn't hand the link over) see instead.
 const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.fireflies';
+// No country in the link, so Apple sends each visitor to their own store.
+const app_store = 'https://apps.apple.com/app/id6850361694';
 ---
 
 <Base
@@ -22,8 +24,9 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 		</div>
 
 		<div class="cta">
-			<p class="cta-status">Free on Google Play. Coming soon to the App Store.</p>
+			<p class="cta-status">Free on the App Store and Google Play.</p>
 			<div class="cta-buttons">
+				<a class="button button-primary" href={app_store}>Download on the App Store</a>
 				<a class="button button-primary" id="open-in-app" href={play_store}>Get it on Google Play</a>
 			</div>
 		</div>
@@ -31,8 +34,10 @@ const play_store = 'https://play.google.com/store/apps/details?id=ca.enoki.firef
 		<div class="howto">
 			<h3>Already have the app?</h3>
 			<p>
-				Open this link on your Android phone and tap <strong>Open in Fireflies</strong>.
-				You'll get the same meadow, with the score to beat.
+				On an iPhone or iPad, tap the link in the message it came in, and it
+				opens in the game. On an Android phone, open this page and tap
+				<strong>Open in Fireflies</strong>. You'll get the same meadow, with
+				the score to beat.
 			</p>
 		</div>
 
