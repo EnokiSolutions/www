@@ -26,7 +26,7 @@ const app_store = 'https://apps.apple.com/app/id6850361694';
 		<div class="cta">
 			<p class="cta-status">Free on the App Store and Google Play.</p>
 			<div class="cta-buttons">
-				<a class="button button-primary" href={app_store}>Download on the App Store</a>
+				<a class="button button-primary" id="get-from-app-store" href={app_store}>Download on the App Store</a>
 				<a class="button button-primary" id="open-in-app" href={play_store}>Get it on Google Play</a>
 			</div>
 		</div>
@@ -111,6 +111,22 @@ const app_store = 'https://apps.apple.com/app/id6850361694';
 				`#Intent;scheme=https;package=ca.enoki.fireflies;` +
 				`S.browser_fallback_url=${encodeURIComponent(store)};end`;
 			button.textContent = 'Open in Fireflies';
+		}
+	}
+
+	// On iPhone and iPad, Apple's App Clip link plays the board without installing anything. The clip reads
+	// the challenge from that link's fields (ShareLink.kt). It has no Long Night, so those runs keep the store buttons.
+	// An iPad calls itself a Mac, but only the iPad has a touch screen.
+	const onIos = /iPhone|iPad/i.test(navigator.userAgent)
+		|| (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+	if (onIos && !isNight && (code || params.get('s'))) {
+		const button = document.getElementById('open-in-app') as HTMLAnchorElement | null;
+		const store = document.getElementById('get-from-app-store');
+		if (button && store) {
+			button.href = `https://appclip.apple.com/id?p=ca.enoki.fireflies.Clip&${params}`;
+			button.textContent = 'Play now, no install';
+			store.before(button);
+			store.classList.replace('button-primary', 'button-secondary');
 		}
 	}
 </script>
