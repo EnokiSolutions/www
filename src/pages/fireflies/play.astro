@@ -127,6 +127,8 @@ const app_store = 'https://apps.apple.com/app/id6850361694';
 			button.textContent = 'Play now, no install';
 			store.before(button);
 			store.classList.replace('button-primary', 'button-secondary');
+			const status = document.querySelector('.cta-status');
+			if (status) status.textContent = 'Free, with nothing to install. Needs iOS or iPadOS 17 or later.';
 		}
 	}
 </script>
